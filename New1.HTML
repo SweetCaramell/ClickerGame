@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Clicker</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+}
+
+.container {
+    text-align: center;
+}
+
+h1 {
+    font-size: 40px;
+}
+
+button {
+    font-size: 25px;
+    padding: 20px 40px;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    background: #4CAF50;
+    color: white;
+    transition: transform 0.1s;
+}
+
+button:active {
+    transform: scale(0.9);
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Clicks: <span id="counter">0</span></h1>
+    <button onclick="addClick()">Click Me</button>
+</div>
+
+<script>
+
+let clicks = 0;
+
+// preload sound
+const clickSound = new Audio("ClickSound.WAV");
+
+function addClick(){
+
+    clicks++;
+    document.getElementById("counter").textContent = clicks;
+
+    // play overlapping sound
+    clickSound.cloneNode().play();
+
+}
+
+</script>
+
+</body>
+</html>
